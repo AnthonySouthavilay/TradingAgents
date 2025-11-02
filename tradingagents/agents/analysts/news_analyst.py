@@ -42,7 +42,11 @@ def create_news_analyst(llm):
         prompt = prompt.partial(current_date=current_date)
         prompt = prompt.partial(ticker=ticker)
 
-        chain = prompt | llm.bind_tools(tools)
+        # chain = prompt | llm.bind_tools(tools)
+        
+        # After - remove .bind_tools()
+        chain = prompt | llm
+        
         result = chain.invoke(state["messages"])
 
         report = ""

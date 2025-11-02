@@ -5,20 +5,28 @@ from openai import OpenAI
 
 class FinancialSituationMemory:
     def __init__(self, name, config):
-        if config["backend_url"] == "http://localhost:11434/v1":
-            self.embedding = "nomic-embed-text"
-        else:
-            self.embedding = "text-embedding-3-small"
+        # if config["backend_url"] == "http://localhost:11434":
+        #     self.embedding = "nomic-embed-text"
+        # else:
+        #     self.embedding = "nomic-embed-text"
+        self.embedding = "nomic-embed-text"
+        config["backend_url"] = "http://localhost:11434/api"
         self.client = OpenAI(base_url=config["backend_url"])
         self.chroma_client = chromadb.Client(Settings(allow_reset=True))
         self.situation_collection = self.chroma_client.create_collection(name=name)
 
     def get_embedding(self, text):
         """Get OpenAI embedding for a text"""
-        
-        response = self.client.embeddings.create(
-            model=self.embedding, input=text
-        )
+        if not text:
+            raise ValueError("Input text is empty")
+        try:
+            response = self.client.embeddings.create(
+                model=self.embedding, input=text
+            )
+        except Exception as e:
+            raise ValueError(f"Error creating embeddings: {e}")
+        if not response.data or len(response.data) == 0:
+            raise ValueError("No embedding data received from API")
         return response.data[0].embedding
 
     def add_situations(self, situations_and_advice):

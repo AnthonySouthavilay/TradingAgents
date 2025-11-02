@@ -3,7 +3,7 @@ import time
 import json
 from tradingagents.agents.utils.agent_utils import get_fundamentals, get_balance_sheet, get_cashflow, get_income_statement, get_insider_sentiment, get_insider_transactions
 from tradingagents.dataflows.config import get_config
-
+from langchain_community.llms import Ollama
 
 def create_fundamentals_analyst(llm):
     def fundamentals_analyst_node(state):
@@ -45,8 +45,11 @@ def create_fundamentals_analyst(llm):
         prompt = prompt.partial(tool_names=", ".join([tool.name for tool in tools]))
         prompt = prompt.partial(current_date=current_date)
         prompt = prompt.partial(ticker=ticker)
-
-        chain = prompt | llm.bind_tools(tools)
+      
+        # chain = prompt | llm.bind_tools(tools)
+        
+        # After - remove .bind_tools()
+        chain = prompt | llm
 
         result = chain.invoke(state["messages"])
 

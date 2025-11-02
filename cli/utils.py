@@ -25,7 +25,7 @@ def get_ticker() -> str:
     ).ask()
 
     if not ticker:
-        console.print("\n[red]No ticker symbol provided. Exiting...[/red]")
+        print("\n[red]No ticker symbol provided. Exiting...[/red]")
         exit(1)
 
     return ticker.strip().upper()
@@ -58,7 +58,7 @@ def get_analysis_date() -> str:
     ).ask()
 
     if not date:
-        console.print("\n[red]No date provided. Exiting...[/red]")
+        print("\n[red]No date provided. Exiting...[/red]")
         exit(1)
 
     return date.strip()
@@ -84,7 +84,7 @@ def select_analysts() -> List[AnalystType]:
     ).ask()
 
     if not choices:
-        console.print("\n[red]No analysts selected. Exiting...[/red]")
+        print("\n[red]No analysts selected. Exiting...[/red]")
         exit(1)
 
     return choices
@@ -116,7 +116,7 @@ def select_research_depth() -> int:
     ).ask()
 
     if choice is None:
-        console.print("\n[red]No research depth selected. Exiting...[/red]")
+        print("\n[red]No research depth selected. Exiting...[/red]")
         exit(1)
 
     return choice
@@ -150,8 +150,7 @@ def select_shallow_thinking_agent(provider) -> str:
             ("google/gemini-2.0-flash-exp:free - Gemini Flash 2.0 offers a significantly faster time to first token", "google/gemini-2.0-flash-exp:free"),
         ],
         "ollama": [
-            ("llama3.1 local", "llama3.1"),
-            ("llama3.2 local", "llama3.2"),
+            ("gemma-3", "hf.co/MaziyarPanahi/gemma-3-27b-it-GGUF:Q5_K_M"),
         ]
     }
 
@@ -172,7 +171,7 @@ def select_shallow_thinking_agent(provider) -> str:
     ).ask()
 
     if choice is None:
-        console.print(
+        print(
             "\n[red]No shallow thinking llm engine selected. Exiting...[/red]"
         )
         exit(1)
@@ -212,8 +211,7 @@ def select_deep_thinking_agent(provider) -> str:
             ("Deepseek - latest iteration of the flagship chat model family from the DeepSeek team.", "deepseek/deepseek-chat-v3-0324:free"),
         ],
         "ollama": [
-            ("llama3.1 local", "llama3.1"),
-            ("qwen3", "qwen3"),
+            ("gemma-3 local", "hf.co/MaziyarPanahi/gemma-3-27b-it-GGUF:Q5_K_M"),
         ]
     }
     
@@ -234,7 +232,7 @@ def select_deep_thinking_agent(provider) -> str:
     ).ask()
 
     if choice is None:
-        console.print("\n[red]No deep thinking llm engine selected. Exiting...[/red]")
+        print("\n[red]No deep thinking llm engine selected. Exiting...[/red]")
         exit(1)
 
     return choice
@@ -243,11 +241,11 @@ def select_llm_provider() -> tuple[str, str]:
     """Select the OpenAI api url using interactive selection."""
     # Define OpenAI api options with their corresponding endpoints
     BASE_URLS = [
-        ("OpenAI", "https://api.openai.com/v1"),
-        ("Anthropic", "https://api.anthropic.com/"),
-        ("Google", "https://generativelanguage.googleapis.com/v1"),
-        ("Openrouter", "https://openrouter.ai/api/v1"),
-        ("Ollama", "http://localhost:11434/v1"),        
+        # ("OpenAI", "https://api.openai.com/v1"),
+        # ("Anthropic", "https://api.anthropic.com/"),
+        # ("Google", "https://generativelanguage.googleapis.com/v1"),
+        # ("Openrouter", "https://openrouter.ai/api/v1"),
+        ("Ollama", "http://localhost:11434"),        
     ]
     
     choice = questionary.select(
@@ -267,7 +265,7 @@ def select_llm_provider() -> tuple[str, str]:
     ).ask()
     
     if choice is None:
-        console.print("\n[red]no OpenAI backend selected. Exiting...[/red]")
+        print("\n[red]no OpenAI backend selected. Exiting...[/red]")
         exit(1)
     
     display_name, url = choice
