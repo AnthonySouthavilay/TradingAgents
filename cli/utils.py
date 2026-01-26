@@ -150,7 +150,7 @@ def select_shallow_thinking_agent(provider) -> str:
             ("google/gemini-2.0-flash-exp:free - Gemini Flash 2.0 offers a significantly faster time to first token", "google/gemini-2.0-flash-exp:free"),
         ],
         "ollama": [
-            ("gemma-3", "hf.co/MaziyarPanahi/gemma-3-27b-it-GGUF:Q5_K_M"),
+            ("qwen2.5:7b", "qwen2.5:7b-instruct-q8_0"),
         ]
     }
 
@@ -211,7 +211,7 @@ def select_deep_thinking_agent(provider) -> str:
             ("Deepseek - latest iteration of the flagship chat model family from the DeepSeek team.", "deepseek/deepseek-chat-v3-0324:free"),
         ],
         "ollama": [
-            ("gemma-3 local", "hf.co/MaziyarPanahi/gemma-3-27b-it-GGUF:Q5_K_M"),
+            ("qwen2.5:32b", "qwen2.5:32b-instruct-q4_0"),
         ]
     }
     

@@ -10,7 +10,7 @@ class FinancialSituationMemory:
         # else:
         #     self.embedding = "nomic-embed-text"
         self.embedding = "nomic-embed-text"
-        config["backend_url"] = "http://localhost:11434/api"
+        config["backend_url"] = "http://localhost:11434/v1"
         self.client = OpenAI(base_url=config["backend_url"])
         self.chroma_client = chromadb.Client(Settings(allow_reset=True))
         self.situation_collection = self.chroma_client.create_collection(name=name)

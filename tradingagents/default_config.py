@@ -10,8 +10,8 @@ DEFAULT_CONFIG = {
     ),
     # LLM settings
     "llm_provider": "ollama", # Options: ollama, openrouter, openai, anthropic, google
-    "deep_think_llm": "hf.co/MaziyarPanahi/gemma-3-27b-it-GGUF:Q5_K_M",
-    "quick_think_llm": "hf.co/MaziyarPanahi/gemma-3-27b-it-GGUF:Q5_K_M",
+    "deep_think_llm": "qwen2.5:32b-instruct-q4_0",
+    "quick_think_llm": "qwen2.5:7b-instruct-q8_0",
     "backend_url": "http://localhost:11434",
     # Debate and discussion settings
     "max_debate_rounds": 1,
@@ -23,7 +23,7 @@ DEFAULT_CONFIG = {
         "core_stock_apis": "yfinance",       # Options: yfinance, alpha_vantage, local
         "technical_indicators": "yfinance",  # Options: yfinance, alpha_vantage, local
         "fundamental_data": "alpha_vantage", # Options: openai, alpha_vantage, local
-        "news_data": "local",        # Options: openai, alpha_vantage, google, local
+        "news_data": "alpha_vantage",        # Options: openai, alpha_vantage, google, local
     },
     # Tool-level configuration (takes precedence over category-level)
     "tool_vendors": {
